@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}User Profile{% endblock %}
+{% block content %}
+<h2>User Profile</h2>
+
+<p><strong>Display Name:</strong> {{ user.display_name or 'Not set' }}</p>
+<p><strong>Email:</strong> {{ user.email }} ({{ user.role }})</p>
+
+{% if user.image_filename %}
+    <div>
+        <img src="{{ url_for('static', filename='uploads/' + user.image_filename) }}" alt="Profile Picture" width="140">
+    </div>
+{% else %}
+    <p>No profile picture uploaded yet.</p>
+{% endif %}
+
+<hr>
+
+<form method="POST" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    <div>
+        {{ form.display_name.label }}<br>
+        {{ form.display_name(size=30) }}
+    </div>
+    <div>
+        {{ form.profile_image.label }}<br>
+        {{ form.profile_image() }}
+    </div>
+    <div>
+        {{ form.submit(class_="btn") }}
+    </div>
+</form>
+{% endblock %}
