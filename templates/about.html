@@ -1,6 +1,55 @@
 {% extends 'base.html' %}
-{% block title %}About{% endblock %}
+
+{% block title %}{{ project_title }} — About &amp; Methodology{% endblock %}
+
 {% block content %}
-<h2>About This App</h2>
-<p>This Flask app demonstrates user login, database integration, and template rendering.</p>
+<span class="auth-tag">{{ project_id }}</span>
+<h1>{{ project_title }}</h1>
+<h2>About &amp; Methodology</h2>
+
+<div class="panel-card">
+  <h3>1. Dataset Source</h3>
+  <p>
+    This analysis uses <code>pointcloud_dataset.csv</code> (from <code>Construction Point Cloud Dataset</code>),
+    containing structured point-cloud records with spatial coordinates, return intensity/confidence,
+    scan progression steps, group/cloud labels, noise and correction fields, and missing-data flags.
+  </p>
+</div>
+
+<div class="panel-card">
+  <h3>2. Processing Steps</h3>
+  <ul>
+    <li><strong>Loading &amp; Cleaning:</strong> Loads <code>pointcloud_dataset.csv</code>, audits missing values and duplicates, coerces numeric fields, and optionally excludes records marked with <code>missing_flag=1</code>.</li>
+    <li><strong>Range Computation &amp; Binning:</strong> Computes Euclidean range from point coordinates and groups observations into 8 range-decay bins with midpoint range, mean intensity, mean noise, and mean correction.</li>
+    <li><strong>Group Comparison &amp; Visual Generation:</strong> Filters cloud subsets, compares two selected groups (Group A vs. Group B), computes summary statistics, and renders 3 static charts plus 2 scan/intensity animations.</li>
+  </ul>
+</div>
+
+<div class="panel-card">
+  <h3>3. Application Features</h3>
+  <ul>
+    <li><strong>Authentication &amp; Access Control:</strong> User registration, hashed password login, session logout, and login-protected telemetry and data routes.</li>
+    <li><strong>Interactive Telemetry Dashboard:</strong> Filter by cloud subset, choose Group A and Group B, toggle <code>missing_flag=1</code> exclusions, regenerate plots/animations on demand, and inspect cleaning audits, previews, range-decay tables, charts, and GIF animations.</li>
+    <li><strong>Supporting Records View:</strong> Includes a student directory view alongside the research telemetry workflow.</li>
+  </ul>
+</div>
+
+<div class="panel-card">
+  <h3>4. Limitations</h3>
+  <ul>
+    <li><strong>Tabular Dataset Scope:</strong> Results reflect the static records in <code>pointcloud_dataset.csv</code> rather than live real-time LiDAR sensor streaming.</li>
+    <li><strong>Animation &amp; Bin Granularity:</strong> Animations cap frame progression at up to 60 steps/indices at 8 fps for responsive browser rendering, and range decay uses fixed 8-bin intervals.</li>
+    <li><strong>Synthetic / Flagged Observations:</strong> Return intensity, confidence, noise, and correction metrics depend on dataset definitions and <code>missing_flag</code> filtering choices.</li>
+  </ul>
+</div>
+
+<div class="panel-card">
+  <h3>5. Relationship to the Research Paper</h3>
+  <p>
+    Built for <strong>{{ project_id }}</strong> (<em>{{ project_title }}</em>), this application operationalizes
+    the paper's methodology by turning raw point-cloud range-decay, intensity/confidence attenuation,
+    noise, and group-comparison concepts into reproducible tables, static figures, and animated scan
+    trajectories.
+  </p>
+</div>
 {% endblock %}

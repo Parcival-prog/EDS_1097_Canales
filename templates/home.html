@@ -1,5 +1,25 @@
 {% extends 'base.html' %}
 {% block content %}
+<span class="auth-tag">{{ project_id }}</span>
+<h1>{{ project_title }}</h1>
 <h2>Welcome, student!</h2>
 <p>This app was built using Flask and Jinja2 templates.</p>
+
+<div class="panel-card">
+  <h3>Engineering Problem</h3>
+  <p>
+    In LiDAR point-cloud data, signal intensity decays with increasing range while measurement noise,
+    missing or flagged returns, and confidence variations affect data reliability across distance bins and
+    point groups.
+  </p>
+</div>
+
+<div class="panel-card">
+  <h3>Application Purpose</h3>
+  <p>
+    This application analyzes <code>pointcloud_dataset.csv</code> by enabling cloud filtering, group
+    comparisons, range-decay statistical tables, and static and animated visualizations for research
+    evaluation.
+  </p>
+</div>
 {% endblock %}

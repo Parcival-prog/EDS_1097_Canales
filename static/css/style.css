@@ -1,58 +1,475 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+    --bg-canvas: #070b14;
+    --bg-surface: #0f172a;
+    --bg-surface-alt: #162033;
+    --border-subtle: rgba(56, 189, 248, 0.22);
+    --cyan: #00e5ff;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: #F8F8F8; /* Light Gray */
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    font-size: 16px;
-    color: #44443B; /* Dark Gray */
     margin: 0;
-    padding: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    background-image:
+        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.08), transparent 40%),
+        radial-gradient(rgba(0, 229, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 28px 28px, 56px 56px, 56px 56px;
+    color: var(--text-primary);
+    font-family: 'Space Grotesk', sans-serif;
 }
 
-nav {
-    background-color: #44443B; /* Dark Gray */
-    color: #EC7A1C; /* Vibrant Orange */
-    padding: 10px;
-}
-
-nav a {
-    color: #EC7A1C; /* Vibrant Orange */
+a {
+    color: var(--cyan);
     text-decoration: none;
-    margin-right: 10px;
+    transition: color 0.2s ease, opacity 0.2s ease;
 }
 
-nav a:hover {
-    text-decoration: underline;
-    color: #FFA500;
+a:hover {
+    color: #7df3ff;
 }
 
-header {
-    padding: 10px;
-    background: #9B806E; /* Warm Taupe */
-    text-align: center;
-    color: #44443B; /* Dark Gray */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
 }
 
-header img {
-    width: 80px;
-    height: auto;
+.lidar-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--cyan);
+    background: rgba(0, 229, 255, 0.1);
+    color: var(--cyan);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+.lidar-btn:hover {
+    background: var(--cyan);
+    color: var(--bg-canvas);
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.45);
+    transform: translateY(-1px);
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 8px var(--emerald);
+    animation: lidarPulse 1.8s infinite ease-in-out;
+}
+
+.panel-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    animation: panelEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.panel-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    animation: scanSweep 3.5s linear infinite;
+}
+
+input, select {
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15);
 }
 
 button {
-    background-color: #904620; /* Deep Rust Orange */
-    color: #E6E4E0; /* Light Gray */
+    background: var(--cyan);
+    color: var(--bg-canvas);
     border: none;
-    padding: 8px 16px;
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
     cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 button:hover {
-    background-color: #EC7A1C; /* Vibrant Orange */
+    background: #67eeff;
+    box-shadow: 0 0 16px rgba(0, 229, 255, 0.35);
+    transform: translateY(-1px);
 }
 
-.input-field {
-    border: 2px solid #EC7A1C;
-    padding: 6px;
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
 }
 
-form div {
+th, td {
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    padding: 9px 10px;
+    text-align: left;
+}
+
+th {
+    background: var(--bg-surface-alt);
+    color: var(--cyan);
+}
+
+tr:hover td {
+    background: rgba(0, 229, 255, 0.04);
+}
+
+@keyframes lidarPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.35); opacity: 0.55; }
+}
+
+@keyframes panelEnter {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scanSweep {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.site-header {
+    padding: 20px 24px 10px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.brand-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand-logo {
+    width: 67px;
+    height: 67px;
+    border-radius: 50%;
+    object-fit: cover;
+    mix-blend-mode: lighten; /* helps drop dark backgrounds on dark headers */
+    -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 100%);
+    mask-image: radial-gradient(circle, #000 58%, transparent 100%);
+}
+
+.brand-group h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    letter-spacing: 0.02em;
+}
+
+.brand-subtitle {
+    margin: 2px 0 0;
+    color: var(--text-secondary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+}
+
+.site-nav {
+    max-width: 1100px;
+    margin: 12px auto 24px;
+    padding: 12px 20px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.user-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--emerald);
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+.site-main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+}
+
+.flash-msg {
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid var(--amber);
+    color: #fde68a;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    margin-bottom: 16px;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-secondary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+}
+
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 0;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+}
+
+.auth-header {
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    padding-bottom: 12px;
+}
+
+.auth-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.auth-header h2 {
+    margin: 6px 0 4px;
+    font-size: 1.5rem;
+}
+
+.form-field {
+    margin-bottom: 16px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.form-field input {
+    width: 100%;
+    padding: 10px 12px;
+}
+
+.field-error {
+    color: #f87171;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    margin-top: 4px;
+    display: block;
+}
+
+.auth-submit {
+    width: 100%;
+    padding: 11px;
+    margin-top: 6px;
+}
+
+.auth-footer {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+.radar-ring {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    border: 2px solid var(--cyan);
+    position: relative;
+    animation: radarPing 2s infinite ease-out;
+}
+
+@keyframes radarPing {
+    0% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.5); }
+    100% { box-shadow: 0 0 0 18px rgba(0, 229, 255, 0); }
+}
+
+.lidar-shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+}
+
+.lidar-header {
+    margin-bottom: 18px;
+}
+
+.lidar-header h1 {
+    margin: 6px 0;
+    font-size: 1.65rem;
+}
+
+.lidar-meta {
+    color: var(--text-secondary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+}
+
+.lidar-notice {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #fde68a;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.lidar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: flex-end;
+    margin-bottom: 24px;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.control-group label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+}
+
+.checkbox-group {
+    justify-content: center;
+    padding-bottom: 4px;
+}
+
+.checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    color: var(--text-primary) !important;
+}
+
+.lidar-section-title {
+    margin: 28px 0 14px;
+    font-size: 1.15rem;
+    color: var(--cyan);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.03em;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.cards-grid h3,
+.media-box h3 {
+    margin-top: 0;
     margin-bottom: 10px;
+    font-size: 1rem;
+    color: var(--text-primary);
+}
+
+.cards-grid p {
+    margin: 6px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+}
+
+.cards-grid strong {
+    color: var(--text-primary);
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.media-box img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    display: block;
+}
+
+.table-wrap {
+    overflow-x: auto;
 }

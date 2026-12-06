@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Session Terminated — LiDAR Portal{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="panel-card auth-card" style="text-align: center;">
+        <div class="radar-ring"></div>
+        <span class="auth-tag">// Connection Closed</span>
+        <h2>Telemetry Session Terminated</h2>
+        <p class="brand-subtitle" style="margin-bottom: 24px;">
+            Your LiDAR workstation session has been safely disconnected.
+        </p>
+        <a href="{{ url_for('login') }}" class="lidar-btn" style="justify-content: center; width: 100%;">
+            Return to Sign In
+        </a>
+    </div>
+</div>
+{% endblock %}

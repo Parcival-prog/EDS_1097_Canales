@@ -1,10 +1,40 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
+{% block title %}Operator Sign In — LiDAR Portal{% endblock %}
+
 {% block content %}
-<h2>Login</h2>
-<form method="POST">
-    {{ form.hidden_tag() }}
-    {{ form.email.label }} {{ form.email(placeholder="Enter your email") }}<br>
-    {{ form.password.label }} {{ form.password(placeholder="Enter your password") }}<br>
-    {{ form.submit(class_="btn btn-primary") }}
-</form>
+<div class="auth-wrapper">
+    <div class="panel-card auth-card">
+        <div class="auth-header">
+            <span class="auth-tag">// Authentication Required</span>
+            <h2>Operator Sign In</h2>
+            <p class="brand-subtitle">Verify credentials to access point-cloud telemetry</p>
+        </div>
+
+        <form method="POST" novalidate>
+            {{ form.hidden_tag() }}
+
+            <div class="form-field">
+                {{ form.email.label }}
+                {{ form.email(placeholder="operator@tup.edu.ph") }}
+                {% for error in form.email.errors %}
+                    <span class="field-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="form-field">
+                {{ form.password.label }}
+                {{ form.password(placeholder="••••••••") }}
+                {% for error in form.password.errors %}
+                    <span class="field-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="auth-submit">Initialize Session</button>
+        </form>
+
+        <div class="auth-footer">
+            No operator clearance yet? <a href="{{ url_for('register') }}">Request Access (Sign Up)</a>
+        </div>
+    </div>
+</div>
 {% endblock %}

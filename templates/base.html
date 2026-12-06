@@ -2,39 +2,59 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}Activity 10 Flask Web App{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LiDAR Telemetry & Flask App{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <header>
-        <img src="{{ url_for('static', filename='images/TUP.png') }}" alt="TUP Logo">
-        <h1>Activity 10 Flask Web App</h1>
+    <header class="site-header">
+        <div class="brand-group">
+            <img src="{{ url_for('static', filename='images/TUP.png') }}" alt="TUP Logo" class="brand-logo">
+            <div>
+                <h1>LiDAR Research Portal</h1>
+                <p class="brand-subtitle">Point-Cloud & Range-Decay Telemetry</p>
+            </div>
+        </div>
     </header>
-    <nav>
-        <a href="{{ url_for('home') }}">Home</a>
-        <a href="{{ url_for('about') }}">About</a>
-        <a href="{{ url_for('contact') }}">Contact</a>
+
+    <nav class="site-nav">
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('students') }}">Students</a>
+                <a href="{{ url_for('lidar_dashboard') }}" class="lidar-btn">
+                    <span class="pulse-dot"></span>
+                    LiDAR Dashboard
+                </a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </div>
         {% if current_user.is_authenticated %}
-            <a href="{{ url_for('students') }}">Students</a>
-            <a href="{{ url_for('logout') }}">Logout</a>
-        {% else %}
-            <a href="{{ url_for('login') }}">Login</a>
-            <a href="{{ url_for('register') }}">Register</a>
+            <span class="user-badge">Active Operator: {{ current_user.email }}</span>
         {% endif %}
     </nav>
-    <main>
-        {% if current_user.is_authenticated %}
-            <p>Welcome, {{ current_user.email }}</p>
-        {% endif %}
+
+    <main class="site-main">
         {% with messages = get_flashed_messages() %}
             {% if messages %}
-                {% for msg in messages %}
-                 <p style="color: red;">{{ msg }}</p>
-                {% endfor %}
+                <div class="flash-stack">
+                    {% for msg in messages %}
+                        <p class="flash-msg">{{ msg }}</p>
+                    {% endfor %}
+                </div>
             {% endif %}
         {% endwith %}
+
         {% block content %}{% endblock %}
     </main>
-    <footer style="text-align:center; padding: 10px;">© 2025 Flask Activity</footer>
+
+    <footer class="site-footer">
+        LiDAR Engineering Lab Continuation • Flask Web Application
+    </footer>
 </body>
 </html>
